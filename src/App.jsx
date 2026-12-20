@@ -4,20 +4,19 @@ const profile = {
   name: "Pratham Bhandari",
   avatarUrl: "/portrait.webp",
   location: "Mangalore, India",
-  education: "BCA · Manipal University Jaipur · 2025–present",
   intro:
-    "I'm Pratham Bhandari, a full-stack engineer and educator based in Mangalore, India. I build web apps and products with React, Node, Next.js, including GenAI platforms. I've taught Git & GitHub to 7,000+ students on Udemy and trained 120+ engineers in full-stack development.",
+    "I'm Pratham Bhandari, a Forward Deployed Engineer based in Mangalore, India. I build and deploy web apps and GenAI products, train 120+ students in full-stack & AI data analytics, and have taught Git & GitHub to 7,000+ students on Udemy.",
 };
 
 const experience = [
   {
-    role: "Fullstack WebDev Trainer",
+    role: "Full-Stack & Data Analyst Trainer",
     org: "WinShriTech",
-    period: "Aug 2026 to Oct 2026",
+    period: "Aug 2026 to Present",
   },
   {
-    role: "Freelance Web Developer",
-    org: "Self-employed",
+    role: "Forward Deployed Engineer",
+    org: "Freelance",
     period: "Jan 2019 to Present",
   },
   {
@@ -86,23 +85,23 @@ const formatCount = (n) => n.toLocaleString("en-US");
 const faqs = [
   {
     q: "Who is Pratham Bhandari?",
-    a: "Pratham Bhandari is a full-stack web developer and educator based in Mangalore, Karnataka, India. He builds web apps and products with React, Next.js, Node.js, Svelte and Python FastAPI, and is the creator of Arkclip and My Simple Resume.",
+    a: "Pratham Bhandari is a Forward Deployed Engineer and technical educator based in Mangalore, Karnataka, India. He builds and deploys web apps, data workflows, and GenAI products with React, Next.js, Node.js, Svelte, and Python FastAPI, and is the creator of Arkclip and My Simple Resume.",
   },
   {
     q: "What technologies does Pratham Bhandari work with?",
-    a: "JavaScript, TypeScript, React, Next.js, Svelte, Node.js, Express, Python FastAPI, Tailwind CSS, MongoDB, Supabase, Qdrant, Docker, Linux and AWS.",
+    a: "Python, NumPy, Pandas, SQL, FastAPI, JavaScript, TypeScript, React, Next.js, Svelte, Node.js, Express, Tailwind CSS, MongoDB, Supabase, Qdrant, Docker, Linux, and AWS.",
   },
   {
     q: "What products has Pratham Bhandari built?",
     a: "Arkclip (arkclip.com), an AI video clipping and transcription platform built with Next.js, Python FastAPI and AWS, and My Simple Resume (mysimpleresume.com), a fast resume builder built with Svelte.",
   },
   {
-    q: "Does Pratham Bhandari teach full-stack web development?",
-    a: "Yes. He has taught Git & GitHub to 7,000+ students on Udemy and trained 120+ students in full-stack web development at WinShriTech.",
+    q: "What does Pratham Bhandari teach?",
+    a: "He teaches AI Quality Data Analysis (Python, NumPy, Pandas, SQL) and Full-Stack Web Development to 120+ students at WinShriTech, and has taught Git & GitHub to 7,000+ students on Udemy.",
   },
   {
-    q: "Is Pratham Bhandari available for freelance web development?",
-    a: "He has worked as a freelance full-stack web developer since 2019 and can be contacted through LinkedIn or GitHub.",
+    q: "Is Pratham Bhandari available for Forward Deployed Engineering or consulting?",
+    a: "Yes. He has worked independently since 2019 building and deploying production web and AI applications, and can be contacted through LinkedIn or GitHub.",
   },
 ];
 
@@ -174,22 +173,47 @@ const certificates = [
   },
 ];
 
-const techStack = [
-  { name: "JavaScript", slug: "javascript" },
-  { name: "TypeScript", slug: "typescript" },
-  { name: "React", slug: "react" },
-  { name: "Next.js", slug: "nextdotjs" },
-  { name: "Node.js", slug: "nodedotjs" },
-  { name: "Express", slug: "express" },
-  { name: "Tailwind CSS", slug: "tailwindcss" },
-  { name: "HTML / CSS", slug: "html5" },
-  { name: "Git", slug: "git" },
-  { name: "MongoDB", slug: "mongodb" },
-  { name: "Qdrant", slug: "qdrant" },
-  { name: "Docker", slug: "docker" },
-  { name: "Linux", slug: "linux" },
-  { name: "AWS", slug: "amazonwebservices" },
-  { name: "Supabase", slug: "supabase" },
+const skillGroups = [
+  {
+    category: "AI & Data",
+    items: [
+      { name: "Python", slug: "python" },
+      { name: "NumPy", slug: "numpy" },
+      { name: "Pandas", slug: "pandas" },
+      { name: "SQL", slug: "postgresql" },
+      { name: "Qdrant", slug: "qdrant" },
+    ],
+  },
+  {
+    category: "Frontend",
+    items: [
+      { name: "JavaScript", slug: "javascript" },
+      { name: "TypeScript", slug: "typescript" },
+      { name: "React", slug: "react" },
+      { name: "Next.js", slug: "nextdotjs" },
+      { name: "Svelte", slug: "svelte" },
+      { name: "Tailwind CSS", slug: "tailwindcss" },
+    ],
+  },
+  {
+    category: "Backend & Databases",
+    items: [
+      { name: "Node.js", slug: "nodedotjs" },
+      { name: "Express", slug: "express" },
+      { name: "FastAPI", slug: "fastapi" },
+      { name: "MongoDB", slug: "mongodb" },
+      { name: "Supabase", slug: "supabase" },
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    items: [
+      { name: "AWS", slug: "amazonwebservices" },
+      { name: "Docker", slug: "docker" },
+      { name: "Linux", slug: "linux" },
+      { name: "Git", slug: "git" },
+    ],
+  },
 ];
 
 const projects = [
@@ -295,7 +319,7 @@ function App() {
         <main id="top">
           <section className="hero">
             <h1 className="sr-only">
-              Pratham Bhandari – Full-Stack Web Developer in Mangalore, India
+              Pratham Bhandari – Forward Deployed Engineer in Mangalore, India
             </h1>
             <div className="hero__content">
               <p className="hero__intro">{profile.intro}</p>
@@ -303,7 +327,7 @@ function App() {
               <div className="hero__portrait">
                 <img
                   src={profile.avatarUrl}
-                  alt="Pratham Bhandari, full-stack web developer based in Mangalore, India"
+                  alt="Pratham Bhandari, Forward Deployed Engineer based in Mangalore, India"
                   width={600}
                   height={800}
                   decoding="async"
@@ -316,18 +340,17 @@ function App() {
               <span className="tag tag--accent">
                 Available for Hire &amp; Consulting
               </span>
-              <span className="tag">Full-Stack Web Developer</span>
+              <span className="tag">Forward Deployed Engineer</span>
               <span className="tag">{profile.location}</span>
-              <span className="tag">{profile.education}</span>
             </div>
           </section>
 
           <section className="block" id="training">
             <div className="training__intro">
               <p className="training__desc">
-                Conducted Full-Stack Web Development training for over 120+
-                students. Mentored aspiring developers through live coding and
-                real-world project architecture.
+                Training 120+ students at WinShriTech across Full-Stack Web
+                Development and AI Quality Data Analytics — covering Python,
+                NumPy, Pandas, SQL, live coding, and real-world architecture.
               </p>
             </div>
 
@@ -352,23 +375,38 @@ function App() {
           </section>
 
           <section className="block skills" id="skills" aria-label="Skills">
-            <span className="skills__label">Skills</span>
-            <ul className="skills-grid">
-              {techStack.map((tech) => (
-                <li key={tech.name} className="skills-grid__item">
-                  <img
-                    src={`https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${tech.slug}.svg`}
-                    alt=""
-                    className="skills-grid__icon"
-                    width={48}
-                    height={48}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="skills-grid__name">{tech.name}</span>
-                </li>
+            <header className="block__head">
+              <h2 className="block__title">Skills</h2>
+              <span className="block__count">
+                [ {pad(skillGroups.length)} ]
+              </span>
+            </header>
+            <div className="skills-groups">
+              {skillGroups.map((group) => (
+                <div key={group.category} className="skills-group">
+                  <span className="skills__label">{group.category}</span>
+                  <ul
+                    className="skills-grid"
+                    style={{ "--cols": group.items.length }}
+                  >
+                    {group.items.map((tech) => (
+                      <li key={tech.name} className="skills-grid__item">
+                        <img
+                          src={`https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${tech.slug}.svg`}
+                          alt=""
+                          className="skills-grid__icon"
+                          width={40}
+                          height={40}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="skills-grid__name">{tech.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
 
           <section className="block" id="products">
