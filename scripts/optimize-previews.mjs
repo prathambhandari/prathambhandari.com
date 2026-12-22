@@ -14,6 +14,26 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = join(__dirname, '..')
 
 const jobs = [
+  // Derive display sizes from the originals. Zoom and high-density screens
+  // can still request the full files.
+  {
+    input: join(root, 'public/portrait.webp'),
+    output: join(root, 'public/portrait-448.webp'),
+    maxWidth: 448,
+    quality: 89,
+  },
+  ...['CSE', 'ISE', 'arkclip', 'my-simple-resume'].map(name => ({
+    input: join(root, 'public/previews', name + '.webp'),
+    output: join(root, 'public/previews', name + '-640.webp'),
+    maxWidth: 640,
+    quality: 86,
+  })),
+  {
+    input: join(root, 'public/previews/udemy-git-github.png'),
+    output: join(root, 'public/previews/udemy-git-github.webp'),
+    maxWidth: 480,
+    quality: 80,
+  },
   {
     input: join(root, 'src/assets/githubfinder.jpg'),
     output: join(root, 'public/previews/github-finder.webp'),

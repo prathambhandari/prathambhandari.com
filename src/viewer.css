@@ -1,0 +1,402 @@
+/* Scale the hardware and the printed artwork together with the pass. */
+.viewer {
+  position: relative;
+  justify-self: center;
+  margin-left: 11%;
+  width: min(62%, 375px);
+  aspect-ratio: 1 / 1.36;
+  container-type: inline-size;
+  perspective: 1300px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.device, .rotor, .casing, .face {
+  position: absolute;
+  inset: 0;
+  border-radius: 6.8cqw;
+}
+.device {
+  transform-origin: 50% 0;
+  transition: translate .72s cubic-bezier(.33,.06,.14,1);
+  transform: rotateZ(8deg) rotateX(-3deg) rotateY(-9deg);
+  transform-style: preserve-3d;
+}
+/* The tilted housing can cross the upright card's hit plane on narrow screens. */
+.flipped .device { translate: -8cqw 0; pointer-events: none; }
+.flipped .reverse { pointer-events: auto; }
+.rotor {
+  transform-style: preserve-3d;
+  transform-origin: 50% 5%;
+  transition: transform .72s cubic-bezier(.33,.06,.14,1);
+}
+/* Counter the resting tilt when showing the code. Keep the clip fixed. */
+.flipped .rotor { transform: rotateY(9deg) rotateX(3deg) rotateZ(-8deg) rotateY(180deg); }
+.casing {
+  transform: translateZ(-.7cqw);
+  background: linear-gradient(100deg, #494a47, #20211f 50%, #121311 85%, #3e403d);
+  box-shadow:
+    0 1.3cqw .3cqw -1cqw #000,
+    2cqw 4cqw 6cqw #0009,
+    4cqw 16cqw 19cqw -8cqw #000a;
+}
+.face {
+  backface-visibility: hidden;
+  padding: 14.2cqw 4.4cqw 0;
+  overflow: hidden;
+  transform: translateZ(0);
+  background: linear-gradient(120deg, #30312f 0%, #181919 34%, #111212 74%, #212322);
+  box-shadow:
+    inset .25cqw .3cqw .32cqw #ffffff98,
+    inset -.17cqw -.22cqw .28cqw #ffffff40,
+    inset 0 0 0 .65cqw #ffffff08,
+    .34cqw .55cqw .28cqw #070808,
+    .5cqw .8cqw .27cqw #393b37;
+}
+.reverse {
+  transform: rotateY(180deg) translateZ(1.4cqw);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-rows: minmax(0, 1fr) 22.6cqw;
+  align-items: center;
+  column-gap: 1cqw;
+}
+.print-card {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  background: white;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3.5cqw;
+  line-height: 1.25;
+  font-size: max(10px, 4.6cqw);
+  letter-spacing: -.02em;
+}
+.print-card strong { font-size: 7.5cqw; font-weight: 610; letter-spacing: -.047em; }
+.print-card img { width: auto; height: 62%; margin-block: 1cqw; }
+.print-card span:last-child { font: max(10px, 4.1cqw) var(--mono); }
+.reverse :is(a, button) { touch-action: manipulation; }
+.flip-back, .network {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: max(38px, 15cqw);
+  min-width: max(40px, 15cqw);
+  border-radius: 10cqw;
+}
+.flip-back {
+  justify-self: start;
+  padding-inline: 4.5cqw 5.5cqw;
+  background: var(--accent);
+  color: black;
+  font-weight: 560;
+  gap: 2cqw;
+  font-size: max(12px, 5cqw);
+}
+.flip-back svg, .network svg { width: max(16px, 6.5cqw); height: max(16px, 6.5cqw); }
+.reverse :is(.flip-back, .network):focus-visible { outline-offset: 1px; }
+.network:hover { color: var(--accent); }
+.flip-back:hover { background: #d5ff86; }
+.glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 -52%;
+  background:
+    linear-gradient(117deg, transparent 18%, #fff1 30%, #ffffff1c 31%, #ffffff09 33%, transparent 43%),
+    radial-gradient(ellipse 24% 56% at 78% 88%, #e1edff12, transparent);
+}
+.slot {
+  position: absolute;
+  width: 20cqw;
+  height: 3.6cqw;
+  top: 5.7cqw;
+  left: 40cqw;
+  border-radius: 2cqw;
+  background: #050605;
+  box-shadow: inset 0 1cqw 1cqw #000, 0 .32cqw .2cqw #ffffff5c, 0 -.25cqw .15cqw #070806;
+}
+
+/* A ribbed webbing strap, folded around the swivel of a metal clip. */
+.lanyard {
+  position: absolute;
+  top: 8cqw;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateZ(4cqw);
+  pointer-events: none;
+}
+.strap {
+  position: absolute;
+  bottom: 13.1cqw;
+  left: -7.4cqw;
+  width: 14.8cqw;
+  height: 110cqw;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 1.15cqw;
+  padding-bottom: 4.5cqw;
+  border-radius: 1.1cqw;
+  background:
+    repeating-linear-gradient(40deg, #fff1 0 .2cqw, transparent .25cqw .48cqw),
+    repeating-linear-gradient(145deg, transparent 0 .35cqw, #0006 .4cqw .7cqw),
+    linear-gradient(90deg, #121411, #313330 8%, #222421 18%, #191b18 68%, #292b28 91%, #0d0d0d);
+  box-shadow: inset .28cqw 0 .12cqw #ffffff4a, inset -.2cqw 0 .22cqw #ffffff2b, 1cqw .5cqw 1.4cqw #0006;
+}
+.strap::before {
+  content: "";
+  position: absolute;
+  inset: 0 1cqw 1.5cqw;
+  border: .28cqw dashed #ffffff35;
+}
+.strap i {
+  display: block;
+  width: 1.45cqw;
+  height: 6cqw;
+  transform: skew(-24deg);
+  background: var(--accent);
+  opacity: .91;
+}
+.clasp {
+  position: absolute;
+  overflow: hidden;
+  left: -5.3cqw;
+  bottom: 0;
+  width: 10.6cqw;
+  height: 12.6cqw;
+  border-radius: 3cqw;
+  background: linear-gradient(92deg, #646663, #e9ebe6 7%, #848581 15%, #d1d2ce 29%, #8a8b89 63%, #dfdfdc 82%, #868684 98%);
+  box-shadow: inset 0 .3cqw .32cqw #fffd, inset 0 -.65cqw .46cqw #151715a1, .45cqw .65cqw .75cqw #000b;
+}
+.glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(97deg, transparent 24%, #fff8 39%, transparent 53%);
+}
+.clasp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(#fff4, #0006 21%, transparent 50%, #fff9 69%, #0007 76%, #fff5 88%, #0005);
+}
+.hinge {
+  position: absolute;
+  bottom: 10.7cqw;
+  left: -8.5cqw;
+  width: 17cqw;
+  height: 3.2cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(#898a88, #f2f3ef 22%, #9a9b98 52%, #434441 82%, #bfc2bf);
+  box-shadow: inset .7cqw 0 .4cqw #151614, inset -.65cqw 0 .2cqw #fff6, 0 .44cqw .75cqw #0009;
+}
+
+/* Each slide clips its own contents, even before the viewer is initialized. */
+.screen {
+  position: relative;
+  overflow: hidden;
+  height: 99cqw;
+  background: #171717;
+  border-radius: 3.5cqw;
+  box-shadow: 0 0 0 .5cqw #050505, 0 .4cqw .15cqw .45cqw #ffffff33;
+  color: white;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.screen:active, .dragging .screen * { cursor: grabbing; }
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset .2cqw .32cqw .9cqw #0006;
+}
+.slide { position: absolute; inset: 0; }
+.slide:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.portrait {
+  contain: paint;
+  background: linear-gradient(131deg, #e4ff9a, #bafb40 54%, #87c016);
+}
+.print {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #30460995 0 .21cqw, transparent .27cqw) 0 0 / 1.28cqw 1.28cqw;
+  mask-image: linear-gradient(152deg, #0007, transparent 38%, #000 68%);
+}
+.portrait__photo {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 4.5%;
+  pointer-events: none;
+}
+.portrait .signature {
+  position: absolute;
+  width: 45%;
+  bottom: 1.6%;
+  right: 3%;
+  transform: rotate(-9deg);
+  color: white;
+}
+.screen a.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.class-photo img { object-position: 20% center; }
+.screen a.slide::before {
+  content: "";
+  position: absolute;
+  inset: 68% 0 0;
+  background: linear-gradient(transparent, #050605bc 72%, #050605eb);
+}
+.slide span {
+  position: absolute;
+  bottom: 5cqw;
+  left: 5cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  font-size: 4.4cqw;
+  font-weight: 540;
+}
+.slide .arrow { width: 4.5cqw; height: 4.5cqw; }
+
+.transport {
+  position: absolute;
+  inset: auto 5.3cqw 0;
+  height: 22.6cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+}
+.key {
+  width: 11cqw;
+  height: 13cqw;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  transition: color .2s, transform .15s;
+}
+.key:focus-visible { outline-offset: .6cqw; }
+.key:hover { color: var(--accent); }
+.key:active { transform: scale(.92); }
+.key svg { width: 5cqw; fill: currentColor; }
+.play {
+  width: 12.5cqw;
+  height: 12.5cqw;
+  margin-right: 2cqw;
+  color: #12150d;
+  background: var(--accent);
+  box-shadow: 0 .7cqw .75cqw #0008, inset 0 .3cqw .3cqw #fff7, inset 0 -.5cqw .36cqw #1113;
+}
+.play:hover { color: #12150d; background: #d8ff8c; }
+.play svg { width: 6cqw; }
+.step[data-step="-1"] svg { rotate: y 180deg; }
+.playing .start, .play:not(.playing) .stop { display: none; }
+.counter {
+  margin-left: 1.8cqw;
+  font: 500 3.25cqw/1 var(--mono);
+  color: #c4c7c0;
+}
+.barcode {
+  margin-left: auto;
+  width: 23cqw;
+  color: #d7d9d3;
+  padding-block: 2cqw;
+}
+.barcode:hover, .barcode:focus-visible { color: var(--accent); }
+.flip-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  margin-top: 1cqw;
+  font: 500 3.5cqw/1 var(--mono);
+  text-transform: uppercase;
+}
+.flip-label svg { width: 4cqw; height: 4cqw; }
+.bars {
+  display: block;
+  height: 6cqw;
+  background: repeating-linear-gradient(90deg,
+    currentColor 0 .35cqw, transparent .35cqw .96cqw,
+    currentColor .96cqw 2cqw, transparent 2cqw 2.62cqw,
+    currentColor 2.62cqw 2.9cqw, transparent 2.9cqw 3.22cqw,
+    currentColor 3.22cqw 3.8cqw, transparent 3.8cqw 4.7cqw,
+    currentColor 4.7cqw 5cqw, transparent 5cqw 5.75cqw);
+}
+.hint {
+  width: 38cqw;
+  position: absolute;
+  pointer-events: none;
+  top: 96%;
+  right: 119%;
+  color: #dee2d7;
+  transform: rotate(-9deg);
+  transition: opacity .25s;
+}
+.used .hint { opacity: 0; }
+.announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .device { animation: hang 1.15s ease-out; }
+  .portrait .signature path { animation: sign 1.1s ease-in-out both; }
+  /* The barcode doubles as a timer during autoplay. */
+  .playing ~ .barcode .bars::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: inherit;
+    color: var(--accent);
+    animation: scan var(--slide-duration) linear infinite;
+  }
+}
+@keyframes scan {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes hang {
+  0% { translate: 0 -24px; rotate: -5deg; }
+  38% { translate: 0 4px; rotate: 2deg; }
+  70% { translate: 0 -1px; rotate: -.7deg; }
+}
+@keyframes sign {
+  from { stroke-dasharray: 0 500; }
+  to { stroke-dasharray: 500 500; }
+}
+
+@media (max-width: 1140px) {
+  .viewer { width: 67%; }
+  .hint { right: 100%; top: 105%; }
+}
+@media (max-width: 760px) {
+  .viewer {
+    grid-row: 1;
+    width: min(69%, 275px);
+    margin-block: clamp(54px, 15.5vw, 80px) clamp(54px, 14.5vw, 72px);
+    margin-left: 13%;
+  }
+  .transport { gap: 0; }
+  .key { width: 14cqw; height: 16cqw; }
+  .key svg { width: 6cqw; }
+  .play { width: 14cqw; height: 14cqw; }
+  .play svg { width: 7cqw; }
+  .counter { font-size: 4cqw; white-space: nowrap; }
+  .barcode { width: 19cqw; }
+  .flip-label { font-size: 4cqw; }
+  .hint { right: 96%; top: 98%; width: 41cqw; }
+}
+@media (scripting: none) {
+  .transport, .hint { display: none; }
+  .viewer { aspect-ratio: 1 / 1.18; }
+}
+@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
+  .hint { display: none; }
+  .screen { cursor: auto; }
+}

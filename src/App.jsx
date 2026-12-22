@@ -1,800 +1,375 @@
-import { useState } from "react";
+import { Arrow, Signature, SocialIcon } from "./Artwork";
+import ProductDemo from "./ProductDemo";
+import { ProjectArt, CaseStudy } from "./CaseStudy";
+import SkillIcon from "./SkillIcon";
+import Viewer from "./Viewer";
+import {
+  certificates, connectLinks, course, experience,
+  products, projects, reviews, skillGroups, trainingBatches,
+} from "./content";
 
-const profile = {
-  name: "Pratham Bhandari",
-  avatarUrl: "/portrait.webp",
-  location: "Mangalore, India",
-  intro:
-    "I'm Pratham Bhandari, a Forward Deployed Engineer based in Mangalore, India. I build and deploy web apps and GenAI products, train 120+ students in full-stack & AI data analytics, and have taught Git & GitHub to 7,000+ students on Udemy.",
-};
-
-const experience = [
-  {
-    role: "Full-Stack & Data Analyst Trainer",
-    org: "WinShriTech",
-    period: "Aug 2026 to Present",
-  },
-  {
-    role: "Forward Deployed Engineer",
-    org: "Freelance",
-    period: "Jan 2019 to Present",
-  },
-  {
-    role: "Junior Support Engineer",
-    org: "UnifyCX",
-    period: "Mar 2025 to Jul 2025",
-  },
-  {
-    role: "Technical Assistant & Program Manager",
-    org: "MicroDegree · Mangalore",
-    period: "Apr 2022 to Sep 2023",
-  },
+const navLinks = [
+  ["products", "Work"],
+  ["training", "Teaching"],
+  ["experience", "Experience"],
 ];
 
-const connectLinks = [
-  { label: "GitHub", href: "https://github.com/prathambhandari" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/prathambhandari",
-  },
-];
-
-const courses = [
-  {
-    title: "Git and GitHub: Collaboration and Version Control Unveiled",
-    platform: "Udemy",
-    href: "https://www.udemy.com/course/git-and-github-collaboration-and-version-control-unveiled/",
-    description:
-      "A comprehensive Udemy course I teach on Git and GitHub, covering version control fundamentals, branching, merging, rebasing, and real-world collaboration workflows.",
-    rating: 4.5,
-    ratingCount: 61,
-    students: 7145,
-    preview: "/previews/udemy-git-github.png",
-    previewWidth: 480,
-    previewHeight: 270,
-    previewAlt: "Git and GitHub Udemy course",
-  },
-];
-
-const reviews = [
-  {
-    name: "Sudhakar",
-    rating: 5,
-    date: "2 years ago",
-    href: `${courses[0].href}#reviews`,
-    text: "Learning new things is enjoyable and easy to understand with his clear and uncomplicated teaching method.",
-  },
-  {
-    name: "Gemechu",
-    rating: 5,
-    date: "2 years ago",
-    href: `${courses[0].href}#reviews`,
-    text: "For me this course is nice and I understand 100% because I have some basic knowledge. Now it is clear for me.",
-  },
-  {
-    name: "Alejandro Serrano",
-    rating: 5,
-    date: "2 years ago",
-    href: `${courses[0].href}#reviews`,
-    text: "It is a good course for someone who wants to start with Git and GitHub, and if English is not your native language, it can help you practice English too.",
-  },
-];
-
-const formatCount = (n) => n.toLocaleString("en-US");
-
-const faqs = [
-  {
-    q: "Who is Pratham Bhandari?",
-    a: "Pratham Bhandari is a Forward Deployed Engineer and technical educator based in Mangalore, Karnataka, India. He builds and deploys web apps, data workflows, and GenAI products with React, Next.js, Node.js, Svelte, and Python FastAPI, and is the creator of Arkclip and My Simple Resume.",
-  },
-  {
-    q: "What technologies does Pratham Bhandari work with?",
-    a: "Python, NumPy, Pandas, SQL, FastAPI, JavaScript, TypeScript, React, Next.js, Svelte, Node.js, Express, Tailwind CSS, MongoDB, Supabase, Qdrant, Docker, Linux, and AWS.",
-  },
-  {
-    q: "What products has Pratham Bhandari built?",
-    a: "Arkclip (arkclip.com), an AI video clipping and transcription platform built with Next.js, Python FastAPI and AWS, and My Simple Resume (mysimpleresume.com), a fast resume builder built with Svelte.",
-  },
-  {
-    q: "What does Pratham Bhandari teach?",
-    a: "He teaches AI Quality Data Analysis (Python, NumPy, Pandas, SQL) and Full-Stack Web Development to 120+ students at WinShriTech, and has taught Git & GitHub to 7,000+ students on Udemy.",
-  },
-  {
-    q: "Is Pratham Bhandari available for Forward Deployed Engineering or consulting?",
-    a: "Yes. He has worked independently since 2019 building and deploying production web and AI applications, and can be contacted through LinkedIn or GitHub.",
-  },
-];
-
-const products = [
-  {
-    title: "My Simple Resume",
-    tagline: "Build clean, professional developer resumes in seconds",
-    description:
-      "A fast and intuitive resume builder crafted for engineers and creatives. Built with Svelte, focusing on instant real-time live preview, streamlined form workflows, and pixel-perfect export.",
-    preview: "/previews/my-simple-resume.webp",
-    previewWidth: 1024,
-    previewHeight: 500,
-    liveUrl: "https://www.mysimpleresume.com/",
-    tags: ["Svelte", "Tailwind CSS", "PDF Export"],
-  },
-  {
-    title: "Arkclip",
-    tagline: "AI-powered video clipping and automated transcription platform",
-    description:
-      "A modern creator tool for video clipping, smart hook detection, and subtitle generation. Engineered with Next.js on the frontend, Python FastAPI backend, AWS cloud infrastructure, and AI pipelines.",
-    preview: "/previews/arkclip.webp",
-    previewWidth: 1024,
-    previewHeight: 504,
-    liveUrl: "https://arkclip.com/",
-    tags: ["Next.js", "Python FastAPI", "AWS", "AI Video"],
-  },
-];
-
-const trainingBatches = [
-  {
-    id: "batch-1",
-    label: "CSE",
-    image: "/previews/CSE.webp",
-    width: 830,
-    height: 554,
-  },
-  {
-    id: "batch-2",
-    label: "ISE",
-    image: "/previews/ISE.webp",
-    width: 828,
-    height: 563,
-  },
-];
-
-const certificates = [
-  {
-    id: "complete-web-developer-udemy",
-    title: "Complete Web Developer",
-    issuer: "Udemy",
-    issued: "Jun 2023",
-    credentialUrl:
-      "https://www.udemy.com/certificate/UC-d71a8b84-1663-432f-bd03-414501b921c1/",
-  },
-  {
-    id: "diploma-basic-programming-keonics",
-    title: "Diploma in Basic Programming",
-    issuer: "Keonics, India",
-    issued: "Apr 2020",
-    skills: "C (Programming Language)",
-  },
-  {
-    id: "java-microdegree",
-    title: "Java",
-    issuer: "MicroDegree",
-    issued: "May 2023",
-    credentialId: "JAC-142",
-    skills: "Java",
-  },
-];
-
-const skillGroups = [
-  {
-    category: "AI & Data",
-    items: [
-      { name: "Python", slug: "python" },
-      { name: "NumPy", slug: "numpy" },
-      { name: "Pandas", slug: "pandas" },
-      { name: "SQL", slug: "postgresql" },
-      { name: "Qdrant", slug: "qdrant" },
-    ],
-  },
-  {
-    category: "Frontend",
-    items: [
-      { name: "JavaScript", slug: "javascript" },
-      { name: "TypeScript", slug: "typescript" },
-      { name: "React", slug: "react" },
-      { name: "Next.js", slug: "nextdotjs" },
-      { name: "Svelte", slug: "svelte" },
-      { name: "Tailwind CSS", slug: "tailwindcss" },
-    ],
-  },
-  {
-    category: "Backend & Databases",
-    items: [
-      { name: "Node.js", slug: "nodedotjs" },
-      { name: "Express", slug: "express" },
-      { name: "FastAPI", slug: "fastapi" },
-      { name: "MongoDB", slug: "mongodb" },
-      { name: "Supabase", slug: "supabase" },
-    ],
-  },
-  {
-    category: "Cloud & DevOps",
-    items: [
-      { name: "AWS", slug: "amazonwebservices" },
-      { name: "Docker", slug: "docker" },
-      { name: "Linux", slug: "linux" },
-      { name: "Git", slug: "git" },
-    ],
-  },
-];
-
-const projects = [
-  {
-    title: "RAG Application - Chat with PDF",
-    description:
-      "A GenAI RAG app that lets you chat with any PDF using Qdrant as a vector database for document retrieval.",
-    preview: "/previews/chat-with-pdf.webp",
-    previewWidth: 1024,
-    previewHeight: 598,
-    liveUrl: "https://chat-with-pdf-k1yg.onrender.com/",
-  },
-  {
-    title: "Victor Grossman Memorial",
-    description:
-      "Memorial website for Victor Grossman, long-standing US activist based in Berlin.",
-    preview: "/previews/victor-grossman.webp",
-    previewWidth: 1024,
-    previewHeight: 532,
-    liveUrl: "https://victorgrossman.com/",
-  },
-  {
-    title: "Devify Labs",
-    description:
-      "Devify Labs is a full-service digital studio building websites, web apps, and mobile applications for startups.",
-    preview: "/previews/devify-labs.webp",
-    previewWidth: 1024,
-    previewHeight: 555,
-    liveUrl: "https://www.devifylabs.com/",
-  },
-  {
-    title: "Github Finder",
-    description: "Site where you can find github accounts via names.",
-    preview: "/previews/github-finder.webp",
-    previewWidth: 900,
-    previewHeight: 435,
-    liveUrl: "https://githubusernamefind.netlify.app/",
-    codeUrl: "https://github.com/prathambhandari/Github_finder",
-  },
-  {
-    title: "Wood Run",
-    description: "Endless runner mobile game created in 2019 using Unity.",
-    preview: "/previews/wood-run.webp",
-    previewWidth: 800,
-    previewHeight: 548,
-    liveUrl: "https://prathambhandari.github.io/wood-run/",
-    hideActions: true,
-  },
-  {
-    title: "Q-Sales",
-    description:
-      "UI/UX design created for e-commerce startup Qsales · Adobe XD · UI · UX",
-    preview: "/previews/q-sales.webp",
-    previewWidth: 1024,
-    previewHeight: 574,
-    hideActions: true,
-  },
-];
-
-const pad = (n) => String(n).padStart(2, "0");
-
-const PROJECTS_PER_PAGE = 2;
-
-function App() {
-  const [projectPage, setProjectPage] = useState(0);
-  const projectPageCount = Math.ceil(projects.length / PROJECTS_PER_PAGE);
-  const visibleProjects = projects.slice(
-    projectPage * PROJECTS_PER_PAGE,
-    projectPage * PROJECTS_PER_PAGE + PROJECTS_PER_PAGE,
-  );
-
-  const showPrevProjects = () => {
-    setProjectPage((page) => Math.max(0, page - 1));
-  };
-
-  const showNextProjects = () => {
-    setProjectPage((page) => Math.min(projectPageCount - 1, page + 1));
-  };
-
+function Header() {
   return (
-    <div className="shell">
-      <div className="grid-lines" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
+    <header className="masthead">
+      <div className="wrap bar">
+        <nav aria-label="Primary">
+          <a href="#top" aria-current="location">Home</a>
+          <button className="menu" type="button" aria-label="Menu"
+            aria-controls="primary" aria-expanded="false">
+            <span /><span />
+          </button>
+          <div id="primary">
+            {navLinks.map(([id, label]) => (
+              <a key={id} href={`#${id}`}>{label}</a>
+            ))}
+          </div>
+        </nav>
+        <div className="local-time">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="1.4" aria-hidden="true">
+            <g className="sun" strokeLinecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 1v2.5M12 20.5V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8" />
+            </g>
+            <path className="moon" strokeLinejoin="round" d="M20.8 15A9.5 9.5 0 0 1 9 3.2 9.5 9.5 0 1 0 20.8 15Z" />
+          </svg>
+          Mangalore, IN <time />
+        </div>
+        <a href="#contact" className="pill contact-link">Let’s talk <Arrow /></a>
       </div>
-
-      <div className="page">
-        <header className="topbar">
-          <a className="topbar__logo" href="#top">
-            {profile.name}
-          </a>
-          <nav className="topbar__nav" aria-label="Primary">
-            <a href="#training">Training</a>
-            <a href="#products">Products</a>
-            <a href="#cases">Work</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </header>
-
-        <main id="top">
-          <section className="hero">
-            <h1 className="sr-only">
-              Pratham Bhandari – Forward Deployed Engineer in Mangalore, India
-            </h1>
-            <div className="hero__content">
-              <p className="hero__intro">{profile.intro}</p>
-
-              <div className="hero__portrait">
-                <img
-                  src={profile.avatarUrl}
-                  alt="Pratham Bhandari, Forward Deployed Engineer based in Mangalore, India"
-                  width={600}
-                  height={800}
-                  decoding="async"
-                  fetchPriority="high"
-                />
-              </div>
-            </div>
-
-            <div className="hero__footer">
-              <span className="tag tag--accent">
-                Available for Hire &amp; Consulting
-              </span>
-              <span className="tag">Forward Deployed Engineer</span>
-              <span className="tag">{profile.location}</span>
-            </div>
-          </section>
-
-          <section className="block" id="training">
-            <div className="training__intro">
-              <p className="training__desc">
-                Training 120+ students at WinShriTech across Full-Stack Web
-                Development and AI Quality Data Analytics — covering Python,
-                NumPy, Pandas, SQL, live coding, and real-world architecture.
-              </p>
-            </div>
-
-            <div className="training__gallery">
-              {trainingBatches.map((batch) => (
-                <div key={batch.id} className="training__card">
-                  <div className="training__image-wrap">
-                    <img
-                      src={batch.image}
-                      alt="Pratham Bhandari teaching a full-stack web development training class to engineering students"
-                      width={batch.width}
-                      height={batch.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="training__image"
-                    />
-                    <span className="training__badge">{batch.label}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="block skills" id="skills" aria-label="Skills">
-            <header className="block__head">
-              <h2 className="block__title">Skills</h2>
-              <span className="block__count">
-                [ {pad(skillGroups.length)} ]
-              </span>
-            </header>
-            <div className="skills-groups">
-              {skillGroups.map((group) => (
-                <div key={group.category} className="skills-group">
-                  <span className="skills__label">{group.category}</span>
-                  <ul
-                    className="skills-grid"
-                    style={{ "--cols": group.items.length }}
-                  >
-                    {group.items.map((tech) => (
-                      <li key={tech.name} className="skills-grid__item">
-                        <img
-                          src={`https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${tech.slug}.svg`}
-                          alt=""
-                          className="skills-grid__icon"
-                          width={40}
-                          height={40}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span className="skills-grid__name">{tech.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="block" id="products">
-            <header className="block__head">
-              <h2 className="block__title">Products</h2>
-              <span className="block__count">[ {pad(products.length)} ]</span>
-            </header>
-
-            <div className="product-showcase">
-              {products.map((item, i) => (
-                <article key={item.title} className="product-card">
-                  <div className="product-card__media">
-                    {item.liveUrl ? (
-                      <a
-                        href={item.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${item.title}, open live app`}
-                        className="product-card__img-link"
-                      >
-                        <img
-                          src={item.preview}
-                          alt={`${item.title} – ${item.tagline}. Built by Pratham Bhandari`}
-                          width={item.previewWidth}
-                          height={item.previewHeight}
-                          loading="lazy"
-                          decoding="async"
-                          className="product-card__img"
-                        />
-                      </a>
-                    ) : (
-                      <div className="product-card__img-link">
-                        <img
-                          src={item.preview}
-                          alt={item.title}
-                          width={item.previewWidth}
-                          height={item.previewHeight}
-                          loading="lazy"
-                          decoding="async"
-                          className="product-card__img"
-                        />
-                      </div>
-                    )}
-                  </div>
-                  <div className="product-card__content">
-                    <div className="product-card__header">
-                      <span className="product-card__index">{pad(i + 1)}</span>
-                      <h3 className="product-card__title">
-                        {item.liveUrl ? (
-                          <a
-                            href={item.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="product-card__title-link"
-                          >
-                            {item.title} ↗
-                          </a>
-                        ) : (
-                          item.title
-                        )}
-                      </h3>
-                    </div>
-                    <p className="product-card__tagline">{item.tagline}</p>
-                    <p className="product-card__desc">{item.description}</p>
-                    <div className="product-card__footer">
-                      <div className="product-card__tags">
-                        {item.tags.map((tag) => (
-                          <span key={tag} className="product-card__tag">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      {item.liveUrl ? (
-                        <a
-                          href={item.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-link"
-                        >
-                          Visit site ↗
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-          <section className="block" id="cases">
-            <header className="block__head">
-              <h2 className="block__title">Projects</h2>
-              <div className="block__actions">
-                <span className="block__count">
-                  [ {pad(projects.length)} · {pad(projectPage + 1)} /{" "}
-                  {pad(projectPageCount)} ]
-                </span>
-                <div className="case-nav">
-                  <button
-                    type="button"
-                    className="case-nav__btn"
-                    onClick={showPrevProjects}
-                    disabled={projectPage === 0}
-                    aria-label="Previous projects"
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    className="case-nav__btn"
-                    onClick={showNextProjects}
-                    disabled={projectPage >= projectPageCount - 1}
-                    aria-label="Next projects"
-                  >
-                    →
-                  </button>
-                </div>
-              </div>
-            </header>
-
-            <ul className="cases">
-              {visibleProjects.map((project, i) => {
-                const projectIndex = projectPage * PROJECTS_PER_PAGE + i;
-                const CaseTag = project.liveUrl ? "a" : "div";
-                const linkProps = project.liveUrl
-                  ? {
-                      href: project.liveUrl,
-                      target: "_blank",
-                      rel: "noreferrer",
-                      "aria-label": `${project.title}, open live site`,
-                    }
-                  : {};
-                return (
-                  <li key={project.title} className="case">
-                    <CaseTag className="case__main" {...linkProps}>
-                      <span className="case__index">
-                        {pad(projectIndex + 1)}
-                      </span>
-                      <span className="case__title">{project.title}</span>
-                      <span className="case__thumb">
-                        <img
-                          src={project.preview}
-                          alt=""
-                          width={project.previewWidth}
-                          height={project.previewHeight}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </span>
-                    </CaseTag>
-                    <div className="case__meta">
-                      <p className="case__desc">{project.description}</p>
-                      <div className="case__links">
-                        {!project.hideActions ? (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-link"
-                          >
-                            Live ↗
-                          </a>
-                        ) : null}
-                        {project.codeUrl ? (
-                          <a
-                            href={project.codeUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-link"
-                          >
-                            Code ↗
-                          </a>
-                        ) : null}
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-
-          <section className="block" id="courses">
-            <header className="block__head">
-              <h2 className="block__title">Course</h2>
-              <span className="block__count">[ {pad(courses.length)} ]</span>
-            </header>
-
-            <ul className="courses">
-              {courses.map((course, i) => (
-                <li key={course.title} className="course">
-                  <a
-                    className="course__main"
-                    href={course.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${course.title}, open on ${course.platform}`}
-                  >
-                    <span className="course__index">{pad(i + 1)}</span>
-                    <div className="course__body">
-                      <span className="course__platform">
-                        {course.platform}
-                      </span>
-                      <span className="course__title">{course.title}</span>
-                      <div className="course__stats">
-                        <span className="course__stat course__stat--rating">
-                          <span className="course__stat-value">
-                            {course.rating} ★
-                          </span>
-                          <span className="course__stat-label">Rating</span>
-                        </span>
-                        <span className="course__stat course__stat--students">
-                          <span className="course__stat-value">
-                            {formatCount(course.students)}
-                          </span>
-                          <span className="course__stat-label">Students</span>
-                        </span>
-                        <span className="course__stat course__stat--reviews">
-                          <span className="course__stat-value">
-                            {formatCount(course.ratingCount)}
-                          </span>
-                          <span className="course__stat-label">Reviews</span>
-                        </span>
-                      </div>
-                    </div>
-                    <span className="course__thumb">
-                      <img
-                        src={course.preview}
-                        alt={course.previewAlt}
-                        width={course.previewWidth}
-                        height={course.previewHeight}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                  </a>
-                  <div className="course__meta">
-                    <p className="course__desc">{course.description}</p>
-                    <a
-                      href={course.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-link"
-                    >
-                      View course ↗
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="block" id="reviews">
-            <header className="block__head">
-              <h2 className="block__title">Reviews</h2>
-              <span className="block__count">[ {pad(reviews.length)} ]</span>
-            </header>
-
-            <div className="reviews">
-              {reviews.map((review) => (
-                <a
-                  key={review.name}
-                  className="review"
-                  href={review.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View ${review.name}'s review on Udemy`}
-                >
-                  <div className="review__head">
-                    <span className="review__avatar" aria-hidden="true">
-                      {review.name.charAt(0)}
-                    </span>
-                    <div>
-                      <h3 className="review__name">{review.name}</h3>
-                      <div className="review__meta">
-                        <span
-                          className="review__stars"
-                          aria-label={`${review.rating} out of 5 stars`}
-                        >
-                          {"★".repeat(review.rating)}
-                        </span>
-                        <span>{review.date}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="review__text">{review.text}</p>
-                  <span className="review__link">View on course ↗</span>
-                </a>
-              ))}
-            </div>
-          </section>
-
-          <section className="block" id="experience">
-            <header className="block__head">
-              <h2 className="block__title">
-                Where I&apos;ve <em>Worked</em>
-              </h2>
-              <span className="block__count">[ {pad(experience.length)} ]</span>
-            </header>
-
-            <ol className="ladder">
-              {experience.map((job, i) => (
-                <li key={`${job.org}-${job.period}`} className="rung">
-                  <span className="rung__index">{pad(i + 1)}</span>
-                  <span className="rung__role">{job.role}</span>
-                  <span className="rung__org">{job.org}</span>
-                  <span className="rung__period">{job.period}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section className="block" id="more">
-            <header className="block__head">
-              <h2 className="block__title block__title--sm">Certificates</h2>
-              <span className="block__count">
-                [ {pad(certificates.length)} ]
-              </span>
-            </header>
-            <div className="certs">
-              {certificates.map((c) => (
-                <article key={c.id} className="cert">
-                  <h3 className="cert__title">{c.title}</h3>
-                  <p className="cert__meta">
-                    {c.issuer} · {c.issued}
-                  </p>
-                  {c.credentialId ? (
-                    <p className="cert__id">ID: {c.credentialId}</p>
-                  ) : null}
-                  {c.skills ? <p className="cert__skills">{c.skills}</p> : null}
-                  {c.credentialUrl ? (
-                    <a
-                      href={c.credentialUrl}
-                      className="text-link"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Show credential ↗
-                    </a>
-                  ) : null}
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="block" id="faq">
-            <header className="block__head">
-              <h2 className="block__title">FAQ</h2>
-              <span className="block__count">[ {pad(faqs.length)} ]</span>
-            </header>
-            <dl className="faq">
-              {faqs.map((item) => (
-                <div key={item.q} className="faq__item">
-                  <dt className="faq__q">{item.q}</dt>
-                  <dd className="faq__a">{item.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <footer className="contact" id="contact">
-            <div className="contact__grid">
-              <div className="contact__col">
-                <span className="contact__label">Get in touch</span>
-                <div className="contact__links">
-                  {connectLinks.map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {item.label} ↗
-                    </a>
-                  ))}
-                </div>
-              </div>
-              <div className="contact__col contact__col--end">
-                <span className="contact__label">Based in</span>
-                <p className="contact__place">{profile.location}</p>
-                <p className="contact__copy">
-                  © {new Date().getFullYear()} {profile.name}
-                </p>
-              </div>
-            </div>
-          </footer>
-        </main>
-      </div>
-    </div>
+    </header>
   );
 }
 
-export default App;
+function Hero() {
+  return (
+    <section id="top" className="hero" aria-labelledby="name">
+      <div className="wrap hero__layout">
+        <div className="hero__copy">
+          <h1 id="name">Pratham <br />Bhandari<span aria-hidden="true" /></h1>
+          <p className="intro">
+            I’m a <strong>Forward Deployed Engineer</strong> and educator.
+            I build web apps and AI products, and I’ve taught
+            Git and GitHub to over <a href="#courses">7,000 students</a>.
+          </p>
+          <div className="actions">
+            <a className="pill primary" href="#products">View work <Arrow direction="down" /></a>
+            {connectLinks.map(({ label, href }) => (
+              <a key={label} className="social" href={href} aria-label={label}
+                target="_blank" rel="noreferrer">
+                <SocialIcon name={label} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <Viewer />
+      </div>
+    </section>
+  );
+}
+
+function Preview({ item }) {
+  return <img src={item.preview} width={item.previewWidth} height={item.previewHeight}
+    srcSet={item.demo ? `${item.preview.replace(".webp", "-640.webp")} 640w, ${item.preview} ${item.previewWidth}w` : undefined}
+    sizes={item.demo ? "auto, 18vw" : undefined}
+    alt="" loading="lazy" decoding="async" />;
+}
+
+function Enlarge({ label, index }) {
+  return (
+    <button type="button" className="enlarge" data-index={index}
+      aria-haspopup="dialog" aria-label={`Enlarge ${label}`} hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6" />
+      </svg>
+    </button>
+  );
+}
+
+function Gallery() {
+  return (
+    <dialog className="gallery" aria-labelledby="gallery-title">
+      <div className="gallery__bar">
+        <div className="gallery__caption" aria-live="polite" aria-atomic="true">
+          <span className="gallery__count" />
+          <h2 id="gallery-title" />
+        </div>
+        <button className="gallery__close" type="button" aria-label="Close preview">
+          <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7"
+            strokeLinecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+        </button>
+      </div>
+      <div className="gallery__picture" role="group" aria-label="Image preview" />
+      <div className="gallery__bar">
+        <p className="gallery__description" />
+        <a className="text-link" href={products[0].liveUrl} target="_blank" rel="noreferrer">
+          <span>Visit site</span><Arrow />
+        </a>
+        <div className="gallery__controls">
+          <button className="gallery__zoom" type="button" aria-label="Zoom in">
+            <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none"
+              strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15l6 6M7 10h6" />
+              <path className="plus" d="M10 7v6" />
+            </svg>
+          </button>
+          <button type="button" aria-label="Previous image" data-direction="-1"><Arrow direction="left" /></button>
+          <button type="button" aria-label="Next image" data-direction="1"><Arrow direction="right" /></button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+function Work() {
+  return (
+    <section className="section work" id="products" aria-label="Work">
+      <div className="wrap" id="cases">
+        <div className="featured">
+          <div className="heading">
+            <h2>Selected work</h2>
+            <a className="text-link" href="#cases">View all projects <Arrow direction="right" /></a>
+          </div>
+          <div className="pair">
+            {products.map((item, index) => (
+              <article key={item.title}>
+                <div className="cover">
+                  <ProjectArt item={item} />
+                  <ProductDemo item={item} />
+                  <button className="study-open" type="button" aria-haspopup="dialog"
+                    aria-controls={`study-${item.demo}`} aria-label={`${item.title} case study`} hidden>
+                    <span>Case study <Arrow direction="right" /></span>
+                  </button>
+                  <Enlarge label={`${item.title} preview`} index={index} />
+                </div>
+                <div className="product-heading">
+                  <a className="product" href={item.liveUrl} target="_blank" rel="noreferrer">
+                    <h3>{item.title} <Arrow /></h3>
+                  </a>
+                  <button type="button" className="run-demo" hidden>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                      <path d="M3 1 15 8 3 15Z" />
+                      <rect x="2" y="2" width="12" height="12" rx="2" />
+                    </svg>
+                    <span>Demo</span>
+                  </button>
+                </div>
+                <p>{item.description}</p>
+                <ul className="tags">
+                  {item.tags.map(tag => <li key={tag}>{tag}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div className="archive">
+          <div className="heading">
+            <h2>All projects</h2>
+            <a className="text-link" href="#products"><Arrow direction="left" /> Selected work</a>
+          </div>
+          <ul>
+            {[...products, ...projects].map((item, index) => (
+              <li className="project-row" key={item.title}>
+                <a className="project" href={item.liveUrl ?? item.preview} target="_blank" rel="noreferrer">
+                  <Preview item={item} />
+                  <div>
+                    <h3>{item.title} <Arrow /></h3>
+                    <p>{item.description}</p>
+                    {!item.liveUrl && <span className="text-link">View design</span>}
+                  </div>
+                </a>
+                {item.codeUrl && (
+                  <a className="text-link" href={item.codeUrl} target="_blank" rel="noreferrer">
+                    Source code <Arrow />
+                  </a>
+                )}
+                <Enlarge label={`${item.title} preview`} index={index} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Teaching() {
+  return (
+    <section className="section teaching" id="training">
+      <div className="wrap">
+        <div className="heading">
+          <h2>Teaching</h2>
+          <p>At WinShriTech, I teach full-stack development and AI data analytics to 120+ students. We write code together, from SQL queries to full web apps.</p>
+        </div>
+        <div className="pair">
+          {trainingBatches.map((batch, index) => (
+            <figure key={batch.id}>
+              <img src={batch.image} width={batch.width} height={batch.height}
+                srcSet={`${batch.image.replace('.webp', '-640.webp')} 640w, ${batch.image} ${batch.width}w`}
+                sizes="auto, (max-width: 760px) min(88vw, 550px), (max-width: 1140px) 45vw, min(41vw, 634px)"
+                alt={`Pratham teaching the ${batch.label} class at WinShriTech`} loading="lazy" decoding="async" />
+              <figcaption>{batch.label} class</figcaption>
+              <Enlarge label={`${batch.label} class photo`} index={index} />
+            </figure>
+          ))}
+        </div>
+
+        <article id="courses" className="course">
+          <a href={course.href} target="_blank" rel="noreferrer" aria-label={course.previewAlt}>
+            <Preview item={course} />
+          </a>
+          <div>
+            <div className="meta">
+              <span>{course.platform}</span>
+              <span><span className="star" aria-hidden="true">★</span> {course.rating}/5 ({course.ratingCount} ratings)</span>
+              <span>{course.students.toLocaleString("en-US")} students</span>
+            </div>
+            <h3>{course.title}</h3>
+            <p>{course.description}</p>
+            <a className="text-link" href={course.href} target="_blank" rel="noreferrer">View course <Arrow /></a>
+          </div>
+        </article>
+        <div id="reviews" className="reviews">
+          {reviews.map(review => (
+            <blockquote key={review.name}>
+              <span className="star" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                {"★".repeat(review.rating)}
+              </span>
+              <p>“{review.text}”</p>
+              <cite>
+                <a href={`${course.href}#reviews`} target="_blank" rel="noreferrer" className="text-link">
+                  {review.name} <Arrow />
+                </a>
+              </cite>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Position({ job }) {
+  const row = (
+    <>
+      <span className="employer" data-company={job.org} aria-hidden="true">
+        {job.logo ? <img src={job.logo} width="44" height="44" loading="lazy" alt="" /> :
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 3l-4 18" />
+          </svg>}
+      </span>
+      <span className="role">{job.role}<span>{job.org}</span></span>
+      <span className="period">{job.period}</span>
+    </>
+  );
+  return (
+    <li className="position">
+      {job.detail ? (
+        <details>
+          <summary>{row}</summary>
+          <p>{job.detail} <a className="text-link" href={job.related.href}>{job.related.label} <Arrow direction="up" /></a></p>
+        </details>
+      ) : <div>{row}</div>}
+    </li>
+  );
+}
+
+function Background() {
+  return (
+    <section className="section" id="experience">
+      <div className="wrap">
+        <div className="split">
+          <h2>Experience</h2>
+          <ol>
+            {experience.map(job => <Position job={job} key={job.org} />)}
+          </ol>
+        </div>
+        <section className="split" id="skills">
+          <h2>Skills</h2>
+          <div className="skill-groups">
+            {skillGroups.map(({ category, items }) => (
+              <div className="skill" key={category}>
+                <h3>{category}</h3>
+                <ul>
+                  {items.map(name => (
+                    <li key={name}><SkillIcon name={name} />{name}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+        <div className="split" id="more">
+          <h2>Certificates</h2>
+          <ul>
+            {certificates.map(item => (
+              <li className="job" key={item.id}>
+                <div>
+                  <h3>
+                    {item.credentialUrl ? (
+                      <a className="text-link" href={item.credentialUrl} target="_blank" rel="noreferrer">
+                        {item.title} <Arrow />
+                      </a>
+                    ) : item.title}
+                  </h3>
+                  <p>{[item.issuer, item.skills, item.credentialId].filter(Boolean).join(" · ")}</p>
+                </div>
+                <span>{item.issued}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <footer id="contact" className="section">
+      <div className="wrap">
+        <div className="heading">
+          <h2>Let’s talk</h2>
+          <div className="actions">
+            {connectLinks.map(({ label, href }) => (
+              <a className="pill" key={label} href={href} target="_blank" rel="noreferrer">
+                <SocialIcon name={label} />{label}<Arrow />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="end">
+          <span>© {new Date().getFullYear()} Pratham Bhandari</span>
+          <Signature />
+          <a href="#top" className="text-link">Back to top <Arrow direction="up" /></a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <a className="skip" href="#top">Skip to content</a>
+      <Header />
+      <main>
+        <Hero />
+        <Work />
+        <Teaching />
+        <Background />
+      </main>
+      <Contact />
+      <Gallery />
+      {products.map(item => <CaseStudy key={item.demo} item={item} />)}
+    </>
+  );
+}
