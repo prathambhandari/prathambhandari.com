@@ -87,7 +87,8 @@ function Slides() {
       {products.map(item => (
         <a key={item.title} className="slide demo" data-label={item.title}
           href={item.liveUrl} target="_blank" rel="noreferrer" hidden>
-          <img src={item.preview} alt="" loading="lazy" width={item.previewWidth} height={item.previewHeight} />
+          <img src={item.badge?.src ?? item.preview} alt="" loading="lazy"
+            width={item.badge?.width ?? item.previewWidth} height={item.badge?.height ?? item.previewHeight} />
           <span>{item.title} <Arrow /></span>
         </a>
       ))}
@@ -114,13 +115,6 @@ export default function Viewer() {
           <ContactCard />
         </div>
         <Lanyard />
-      </div>
-      <div className="hint" aria-hidden="true">
-        <svg viewBox="0 0 148 69" fill="none" stroke="currentColor" strokeWidth="1.6"
-          strokeLinecap="round" strokeLinejoin="round">
-          <path d="M19 34c-5-5-16 9-14 11 2 3 14-12 21-25-6 10-15 34-4 21l4-7-3 9c3-5 10-13 11-10l-1 3m12-4c-4-5-16 9-12 10 3 1 11-10 12-11-4 8-5 14 4 4m12-6c-5-5-17 12-11 10 3-1 9-9 10-11-4 13-16 34-21 30-4-5 18-19 27-21m9-9-5 12c3-4 13-18 10-10l-2 7c8-12 13-15 10-7-3 7-2 10 7 2 14-13-6-8-2 2 4 3 11-1 14-6" />
-          <path d="M76 48c30 3 60-10 64-38m-10 9 11-12 3 14" />
-        </svg>
       </div>
       <span className="announcement" aria-live="polite" aria-atomic="true" />
     </div>

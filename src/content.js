@@ -10,7 +10,7 @@ export const experience = [
   {
     role: "Forward Deployed Engineer",
     org: "Freelance",
-    detail: "I build and deploy web apps and AI tools. My projects include Arkclip, which turns recordings into captioned clips, and My Simple Resume, a résumé editor with a live PDF preview.",
+    detail: "I build and deploy web apps and AI tools. My projects include ArkClip, which turns recordings into captioned clips, and My Simple Resume, a résumé editor with a live PDF preview.",
     related: { href: "#products", label: "Explore the projects" },
     period: "Jan 2019 to Present",
   },
@@ -34,6 +34,7 @@ export const connectLinks = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/prathambhandari",
   },
+  { label: "Instagram", href: "https://www.instagram.com/prathambhandarii/" },
 ];
 
 export const course = {
@@ -69,15 +70,43 @@ export const reviews = [
   },
 ];
 
+const interview = { src: "/previews/arkclip-interview.webp", width: 680, height: 382 };
+
 export const products = [
   {
-    title: "Arkclip",
+    title: "ArkClip",
     demo: "clips",
     description:
-      "Turn a long recording into short clips with automatic transcription, highlight detection and captions.",
+      "Turn long videos into short clips. ArkClip finds highlights, follows the speaker and adds editable captions.",
     preview: "/previews/arkclip.webp",
-    previewWidth: 1024,
-    previewHeight: 504,
+    previewWidth: 1398,
+    previewHeight: 744,
+    badge: interview,
+    chapters: [
+      {
+        src: "/previews/arkclip-framing.webp",
+        width: 1398,
+        height: 744,
+        title: "Compare different crops",
+        detail: "A tight crop works for a speaker on stage, but it can cut a cook’s hands out of a tutorial. I built a preview where you can switch between vertical, square and wide formats and scrub through sample captions.",
+        alt: "Framing examples for an interview, a stage talk, a cooking tutorial and a travel story",
+      },
+      {
+        src: "/previews/arkclip-editor.webp",
+        width: 680,
+        height: 680,
+        title: "Choose an editing style",
+        detail: "After uploading a video, you can choose a style such as Documentary or High Energy. The AI editor keeps the style, direction and output format together so you can set them before the first cut.",
+        alt: "ArkClip AI Video Editor with a video upload area, Documentary selected and 16:9 output",
+      },
+      {
+        ...interview,
+        compareCrop: true,
+        title: "Keep the speaker in frame",
+        detail: "The vertical frame follows the speaker as they move. The original wide shot stays visible on either side, so you can see what the crop leaves out and where the captions will appear.",
+        alt: "Interview with vertical crop guides around the speaker and a yellow caption reading “one small idea.”",
+      },
+    ],
     liveUrl: "https://arkclip.com/",
     tags: ["Next.js", "Python FastAPI", "AWS", "AI Video"],
   },

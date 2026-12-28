@@ -1,16 +1,3 @@
-const workflow = [
-  ["virality-scoring", "Pick highlights from the transcript"],
-  ["speaker-reframe", "Reframe the speaker and add captions"],
-  ["export-workflow", "Export clips in multiple formats"],
-];
-
-function Clips() {
-  return workflow.map(([file, step]) => (
-    <img key={file} src={`/previews/arkclip-${file}.webp`} alt={step}
-      width="1032" height="549" loading="lazy" />
-  ));
-}
-
 function Resume({ screenshot }) {
   const role = "Product Designer";
   return (
@@ -33,7 +20,9 @@ export default function ProductDemo({ item }) {
   return (
     <template>
       <div className="walkthrough" aria-hidden="true">
-        {item.demo === "clips" ? <Clips /> : <Resume screenshot={item.preview} />}
+        {item.chapters ? item.chapters.map(({ src, width, height }) => (
+          <img key={src} src={src} width={width} height={height} alt="" loading="lazy" />
+        )) : <Resume screenshot={item.preview} />}
       </div>
     </template>
   );

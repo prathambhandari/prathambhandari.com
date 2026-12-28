@@ -1,25 +1,4 @@
-import { Arrow } from "./Artwork";
-
-const edits = [
-  {
-    file: "virality-scoring",
-    title: "Find the opening line",
-    detail: "A strong quote can be buried halfway through a recording. Arkclip pairs each suggested clip with its timestamp and transcript so an editor can read the surrounding lines before choosing a cut.",
-    alt: "Time-stamped transcript with a highlighted quote and three ranked clip previews",
-  },
-  {
-    file: "speaker-reframe",
-    title: "Follow the speaker",
-    detail: "A center crop can cut both people out of a two-person interview. The vertical frame follows the active speaker. A side-by-side preview shows where the captions land.",
-    alt: "A wide interview and a captioned portrait crop centered on the speaker",
-  },
-  {
-    file: "export-workflow",
-    title: "Export the cut",
-    detail: "A clip for a vertical feed needs a different frame from a landscape player. The export view brings aspect ratios, caption options and the batch queue together.",
-    alt: "Timeline, captioned clip and export settings for multiple aspect ratios",
-  },
-];
+import { Arrow, Enlarge } from "./Artwork";
 
 function Sheet() {
   return (
@@ -38,20 +17,62 @@ function Sheet() {
   );
 }
 
-function Frame() {
-  return <img src="/previews/arkclip-speaker-reframe.webp" width="1032" height="549" alt=""
-    decoding="async" loading="lazy" />;
+// One vector path for the entire audio track, rendered at build time.
+const levels = [
+  2,5,3,8,4,2,3,2,5,4,2,5,6,10,7,4,2,2,3,4,3,2,4,7,5,3,5,9,7,4,2,3,
+  2,4,3,8,11,7,3,2,2,4,2,4,6,4,3,4,2,5,6,2,4,5,7,3,5,4,3,2,3,2,3,7,
+  4,10,8,3,2,2,3,2,5,7,4,4,6,3,3,2,3,4,2,5,7,9,6,4,2,3,2,4,3,4,6,10,
+  6,8,3,2,4,2,3,4,5,4,6,9,5,4,3,2,3,2,7,3,2,6,3,4,2,2,3,7,4,2,3,2,
+];
+const waveform = levels.map((h, i) => `M${i * 4 + 2} ${16 - h}v${h * 2}`).join("");
+
+function ClipPoster({ image }) {
+  return (
+    <div className="art art-clips" aria-hidden="true">
+      <img {...image} alt="" loading="lazy" decoding="async" />
+      <div className="clip-brand">
+        <svg viewBox="0 0 28 20" fill="#ffdd72">
+          <path d="M0 20 10.5 0H17L6.5 20ZM10 20 18.6 4 27.5 20H21L18.6 15.6 16.3 20Z" />
+        </svg>
+        ArkClip
+      </div>
+      <svg className="clip-track" viewBox="0 0 512 32" fill="#fff">
+        <defs>
+          <linearGradient id="progress">
+            <stop offset="34%" stopColor="#ffdd72" />
+            <stop offset="34%" stopColor="#ffdd72" stopOpacity=".38" />
+          </linearGradient>
+        </defs>
+        <path d={waveform} stroke="url(#progress)" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M170 0h8l-3 6v26h-2V6Z" />
+      </svg>
+    </div>
+  );
 }
 
 export function ProjectArt({ item }) {
   return item.demo === "clips" ? (
-    <div className="art art-clips" aria-hidden="true">
-      <div className="edit-window"><Frame /></div>
-      <div className="edit-output"><Frame /></div>
-    </div>
+    <ClipPoster image={item.badge} />
   ) : (
     <div className="art art-resume" aria-hidden="true">
-      <Sheet />
+      <div className="paper">
+        <Sheet />
+        <svg className="paperclip" viewBox="0 0 42 110" fill="none" strokeWidth="5" strokeLinecap="round">
+          <defs>
+            <linearGradient id="steel" x1="0" y1="0" x2=".15" y2="1">
+              <stop stopColor="#5f687a" />
+              <stop offset=".08" stopColor="#f6fbff" />
+              <stop offset=".18" stopColor="#697280" />
+              <stop offset=".5" stopColor="#eef3ff" />
+              <stop offset=".85" stopColor="#636a77" />
+              <stop offset=".96" stopColor="#d1d4d9" />
+              <stop offset="1" stopColor="#4f5765" />
+            </linearGradient>
+          </defs>
+          <path d="M37 23V19a16 16 0 0 0-32 0v73a11 11 0 0 0 22 0V40" stroke="#576071" strokeWidth="6" />
+          <path d="M37 23V19a16 16 0 0 0-32 0v73a11 11 0 0 0 22 0V40" stroke="url(#steel)" />
+        </svg>
+      </div>
       <div className="type-panel">
         <span>Job title</span>
         <div>Senior Full-Stack Product Engineer<i /></div>
@@ -60,17 +81,37 @@ export function ProjectArt({ item }) {
   );
 }
 
-function ClipStudy() {
+function CropControl() {
+  return (
+    <fieldset className="crop-control">
+      <legend className="visually-hidden">Preview framing</legend>
+      <label>
+        <input type="radio" className="visually-hidden" name="framing" value="wide" defaultChecked />
+        <span>16:9 wide</span>
+      </label>
+      <label>
+        <input type="radio" className="visually-hidden" name="framing" value="vertical" />
+        <span>9:16 crop</span>
+      </label>
+    </fieldset>
+  );
+}
+
+function ClipStudy({ chapters }) {
   return (
     <div className="clip-chapters">
-      {edits.map(({ file, title, detail, alt }, index) => (
-        <div className="chapter" key={file}>
+      {chapters.map(({ src, width, height, title, detail, alt, compareCrop }, index) => (
+        <div className="chapter" key={src}>
           <div>
-            <span className="chapter-index" aria-hidden="true">0{index + 1} / 03</span>
+            <span className="chapter-index" aria-hidden="true">0{index + 1} / 0{chapters.length}</span>
             <h3>{title}</h3>
             <p>{detail}</p>
+            {compareCrop && <CropControl />}
           </div>
-          <img src={`/previews/arkclip-${file}.webp`} width="1032" height="549" alt={alt} loading="lazy" />
+          <figure>
+            <img src={src} width={width} height={height} alt={alt} loading="lazy" />
+            <Enlarge label={`screenshot: ${title}`} index={index} />
+          </figure>
         </div>
       ))}
     </div>
@@ -97,8 +138,11 @@ function ResumeStudy({ item }) {
           <h3>Check the final layout</h3>
           <p>The page count and zoom controls sit beside the preview. You can spot a section that spills onto a second page, shorten it, then export the finished résumé as a PDF.</p>
         </div>
-        <img src={item.preview} width={item.previewWidth} height={item.previewHeight}
-          alt="Résumé preview showing the page count, zoom controls and PDF export" loading="lazy" />
+        <figure>
+          <img src={item.preview} width={item.previewWidth} height={item.previewHeight}
+            alt="Résumé preview showing the page count, zoom controls and PDF export" loading="lazy" />
+          <Enlarge label="résumé editor screenshot" index={0} />
+        </figure>
       </div>
     </>
   );
@@ -117,13 +161,13 @@ export function CaseStudy({ item }) {
         <div className="study-intro">
           <h2 id={`${id}-title`}>{item.title}</h2>
           <p>{clips
-            ? "I built Arkclip to help editors turn long interviews into short videos. The workflow starts with the words and ends with a captioned cut."
+            ? "I built ArkClip to turn long recordings into short videos. It finds highlights and tracks the speaker, while you choose the editing style, adjust the framing and edit the captions."
             : "I built My Simple Resume so people can see how a change reads on the final page without downloading a new PDF after every edit."}</p>
           <ul className="tags">{item.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         </div>
-        {clips ? <ClipStudy /> : <ResumeStudy item={item} />}
+        {clips ? <ClipStudy chapters={item.chapters} /> : <ResumeStudy item={item} />}
         <button type="button" className="study-next text-link" aria-controls={clips ? "study-resume" : "study-clips"}>
-          {clips ? "My Simple Resume" : "Arkclip"} <Arrow direction="right" />
+          {clips ? "My Simple Resume" : "ArkClip"} <Arrow direction="right" />
         </button>
       </div>
     </dialog>

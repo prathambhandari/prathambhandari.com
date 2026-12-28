@@ -2,8 +2,7 @@ export function initGallery() {
   const dialog = document.querySelector('.gallery')
   if (!dialog.showModal) return
 
-  // Read from the existing archive and class photos. No second set of
-  // image URLs or project data needs to ship in the JavaScript bundle.
+  // Build each gallery from its own section so captions and assets stay in sync.
   const work = document.querySelectorAll('.archive .project')
   const teaching = document.querySelectorAll('.teaching figure')
   const picture = dialog.querySelector('.gallery__picture')
@@ -13,6 +12,7 @@ export function initGallery() {
   const position = dialog.querySelector('.gallery__count')
   const link = dialog.querySelector('a')
   const zoom = dialog.querySelector('.gallery__zoom')
+  const arrows = dialog.querySelectorAll('[data-direction]')
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let items
   let index
@@ -43,12 +43,12 @@ export function initGallery() {
 
     setZoom(false)
     caption.textContent = title
-    description.textContent = item.querySelector('p')?.textContent || ''
-    position.textContent = `${index + 1} / ${items.length}`
+    description.textContent = items === work ? item.querySelector('p').textContent : ''
+    position.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : ''
     photo.alt = image.alt || `${title} screenshot`
     photo.src = image.src
     if (!photo.isConnected) picture.append(photo)
-    link.hidden = items === teaching
+    link.hidden = items !== work
     if (!link.hidden) {
       link.href = item.href
       link.querySelector('span').textContent = item.querySelector('.text-link') ? 'View design' : 'Visit site'
@@ -60,14 +60,17 @@ export function initGallery() {
   }
 
   function step(direction) {
-    show(index + direction, direction)
+    if (items.length > 1) show(index + direction, direction)
   }
 
   for (const button of document.querySelectorAll('.enlarge')) {
     button.hidden = false
     button.addEventListener('click', () => {
       opener = button
-      items = button.closest('figure') ? teaching : work
+      const study = button.closest('.study')
+      items = study ? study.querySelectorAll('.chapter:has(figure)') :
+        button.closest('figure') ? teaching : work
+      for (const arrow of arrows) arrow.hidden = items.length === 1
       show(Number(button.dataset.index))
       dialog.showModal()
     })
@@ -79,7 +82,7 @@ export function initGallery() {
     opener = null
   })
   zoom.addEventListener('click', () => setZoom(!dialog.classList.contains('zoomed')))
-  for (const button of dialog.querySelectorAll('[data-direction]')) {
+  for (const button of arrows) {
     button.addEventListener('click', () => step(Number(button.dataset.direction)))
   }
   dialog.addEventListener('keydown', event => {

@@ -6,7 +6,7 @@
 - [Portfolio](https://prathambhandari.com/): Products, projects, course, experience and certificates.
 
 ## Products
-- [Arkclip](https://arkclip.com/): AI video clipping and transcription platform (Next.js, Python FastAPI, AWS).
+- [ArkClip](https://arkclip.com/) turns long videos into short clips with highlight detection, speaker tracking and editable captions (Next.js, Python FastAPI, AWS).
 - [My Simple Resume](https://www.mysimpleresume.com/): Fast resume builder (Svelte).
 
 ## Teaching

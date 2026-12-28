@@ -1,44 +1,48 @@
-.product-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: center;
-  margin: 16px 0 6px;
-}
-.run-demo:not([hidden]) {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  min-width: 72px;
-  font-size: 14px;
-  color: var(--ink);
-}
-.run-demo svg { color: var(--accent); }
 .run-demo:not(.running) rect, .run-demo.running path { display: none; }
-.run-demo:hover, .run-demo.running { color: var(--accent); }
 .walkthrough {
   position: absolute;
   inset: 0;
   width: 100%;
-  aspect-ratio: 1.88;
-  margin-block: auto;
-  box-shadow: 0 0 0 8vw #070807;
-  container-type: inline-size;
-  background: #0e1017;
+  container-type: size;
+  background: #000;
   pointer-events: none;
   animation: demo-fade var(--duration) both;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .walkthrough::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: playback var(--duration) linear;
+  }
+}
+@keyframes playback { from { transform: scaleX(0); } }
 .walkthrough > img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
-.walkthrough > img + img { animation: demo-step var(--duration) both; }
-.walkthrough > img:nth-child(3) { animation-name: demo-last; }
+.walkthrough > img:nth-child(2) {
+  object-position: center 75%;
+  animation: demo-step var(--duration) both;
+}
+.walkthrough > img:nth-child(3) { animation: demo-last var(--duration) both; }
+/* Follow the editor from the upload area down to the style choices. */
+@media (prefers-reduced-motion: no-preference) {
+  .walkthrough > img:nth-child(2) {
+    height: auto;
+    animation-name: demo-step, demo-editor;
+  }
+}
+@keyframes demo-editor {
+  0%, 39% { transform: translateY(0); }
+  59%, 100% { transform: translateY(calc(90cqh - 90%)); }
+}
 @keyframes demo-fade { 0%, 100% { opacity: 0; } 4%, 96% { opacity: 1; } }
 @keyframes demo-step { 0%, 31% { opacity: 0; } 35%, 100% { opacity: 1; } }
 @keyframes demo-last { 0%, 64% { opacity: 0; } 68%, 100% { opacity: 1; } }
@@ -107,8 +111,4 @@
   .walkthrough, .walkthrough > img + img, .walkthrough .downloaded,
   .example-field span, .example-role span { animation-timing-function: steps(1,end); }
   .walkthrough { animation: none; }
-}
-@media (max-width: 760px) {
-  .product-heading { margin: 10px 0 2px; }
-  .run-demo:not([hidden]) { font-size: 13px; min-width: 56px; }
 }

@@ -1,4 +1,5 @@
-import { Arrow, Signature, SocialIcon } from "./Artwork";
+import { Arrow, Enlarge, Preview, Signature, SocialIcon } from "./Artwork";
+import { ContactTitle, Name } from "./Lettering";
 import ProductDemo from "./ProductDemo";
 import { ProjectArt, CaseStudy } from "./CaseStudy";
 import SkillIcon from "./SkillIcon";
@@ -12,24 +13,23 @@ const navLinks = [
   ["products", "Work"],
   ["training", "Teaching"],
   ["experience", "Experience"],
+  ["skills", "Skills"],
 ];
 
 function Header() {
   return (
     <header className="masthead">
-      <div className="wrap bar">
-        <nav aria-label="Primary">
-          <a href="#top" aria-current="location">Home</a>
-          <button className="menu" type="button" aria-label="Menu"
-            aria-controls="primary" aria-expanded="false">
-            <span /><span />
-          </button>
-          <div id="primary">
-            {navLinks.map(([id, label]) => (
-              <a key={id} href={`#${id}`}>{label}</a>
-            ))}
-          </div>
-        </nav>
+      <nav className="wrap bar" aria-label="Primary">
+        <a href="#top" aria-current="location">Home</a>
+        <button className="menu" type="button" aria-label="Menu"
+          aria-controls="primary" aria-expanded="false">
+          <span /><span />
+        </button>
+        <div id="primary">
+          {navLinks.map(([id, label]) => (
+            <a key={id} href={`#${id}`}>{label}</a>
+          ))}
+        </div>
         <div className="local-time">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.4" aria-hidden="true">
@@ -42,26 +42,26 @@ function Header() {
           Mangalore, IN <time />
         </div>
         <a href="#contact" className="pill contact-link">Let’s talk <Arrow /></a>
-      </div>
+      </nav>
     </header>
   );
 }
 
 function Hero() {
   return (
-    <section id="top" className="hero" aria-labelledby="name">
+    <section id="top" className="hero" aria-labelledby="name" tabIndex={-1}>
       <div className="wrap hero__layout">
         <div className="hero__copy">
-          <h1 id="name">Pratham <br />Bhandari<span aria-hidden="true" /></h1>
+          <Name />
+          <p className="profession">Forward Deployed Engineer &amp; Educator</p>
           <p className="intro">
-            I’m a <strong>Forward Deployed Engineer</strong> and educator.
-            I build web apps and AI products, and I’ve taught
+            I build web apps and AI products. I’ve taught
             Git and GitHub to over <a href="#courses">7,000 students</a>.
           </p>
           <div className="actions">
             <a className="pill primary" href="#products">View work <Arrow direction="down" /></a>
             {connectLinks.map(({ label, href }) => (
-              <a key={label} className="social" href={href} aria-label={label}
+              <a key={label} className="social" href={href} aria-label={label} title={label}
                 target="_blank" rel="noreferrer">
                 <SocialIcon name={label} />
               </a>
@@ -71,25 +71,6 @@ function Hero() {
         <Viewer />
       </div>
     </section>
-  );
-}
-
-function Preview({ item }) {
-  return <img src={item.preview} width={item.previewWidth} height={item.previewHeight}
-    srcSet={item.demo ? `${item.preview.replace(".webp", "-640.webp")} 640w, ${item.preview} ${item.previewWidth}w` : undefined}
-    sizes={item.demo ? "auto, 18vw" : undefined}
-    alt="" loading="lazy" decoding="async" />;
-}
-
-function Enlarge({ label, index }) {
-  return (
-    <button type="button" className="enlarge" data-index={index}
-      aria-haspopup="dialog" aria-label={`Enlarge ${label}`} hidden>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6" />
-      </svg>
-    </button>
   );
 }
 
@@ -131,8 +112,8 @@ function Gallery() {
 
 function Work() {
   return (
-    <section className="section work" id="products" aria-label="Work">
-      <div className="wrap" id="cases">
+    <section className="section work" id="products" aria-label="Work" tabIndex={-1}>
+      <div className="wrap" id="cases" tabIndex={-1}>
         <div className="featured">
           <div className="heading">
             <h2>Selected work</h2>
@@ -142,26 +123,28 @@ function Work() {
             {products.map((item, index) => (
               <article key={item.title}>
                 <div className="cover">
-                  <ProjectArt item={item} />
-                  <ProductDemo item={item} />
-                  <button className="study-open" type="button" aria-haspopup="dialog"
-                    aria-controls={`study-${item.demo}`} aria-label={`${item.title} case study`} hidden>
-                    <span>Case study <Arrow direction="right" /></span>
-                  </button>
-                  <Enlarge label={`${item.title} preview`} index={index} />
+                  <div className="product-media">
+                    <ProjectArt item={item} />
+                    <ProductDemo item={item} />
+                  </div>
+                  <div className="project-tools">
+                    <button className="study-open" type="button" aria-haspopup="dialog"
+                      aria-controls={`study-${item.demo}`} aria-label={`${item.title} case study`} hidden>
+                      Case study <Arrow direction="right" />
+                    </button>
+                    <button type="button" className="run-demo" hidden>
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                        <path d="M3 1 15 8 3 15Z" />
+                        <rect x="2" y="2" width="12" height="12" rx="2" />
+                      </svg>
+                      <span>Play demo</span>
+                    </button>
+                    <Enlarge label={`${item.title} preview`} index={index} />
+                  </div>
                 </div>
-                <div className="product-heading">
-                  <a className="product" href={item.liveUrl} target="_blank" rel="noreferrer">
-                    <h3>{item.title} <Arrow /></h3>
-                  </a>
-                  <button type="button" className="run-demo" hidden>
-                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-                      <path d="M3 1 15 8 3 15Z" />
-                      <rect x="2" y="2" width="12" height="12" rx="2" />
-                    </svg>
-                    <span>Demo</span>
-                  </button>
-                </div>
+                <a className="product" href={item.liveUrl} target="_blank" rel="noreferrer">
+                  <h3>{item.title} <Arrow /></h3>
+                </a>
                 <p>{item.description}</p>
                 <ul className="tags">
                   {item.tags.map(tag => <li key={tag}>{tag}</li>)}
@@ -203,10 +186,10 @@ function Work() {
 
 function Teaching() {
   return (
-    <section className="section teaching" id="training">
+    <section className="section teaching" id="training" tabIndex={-1} aria-labelledby="teaching-title">
       <div className="wrap">
         <div className="heading">
-          <h2>Teaching</h2>
+          <h2 id="teaching-title">Teaching</h2>
           <p>At WinShriTech, I teach full-stack development and AI data analytics to 120+ students. We write code together, from SQL queries to full web apps.</p>
         </div>
         <div className="pair">
@@ -222,19 +205,21 @@ function Teaching() {
           ))}
         </div>
 
-        <article id="courses" className="course">
-          <a href={course.href} target="_blank" rel="noreferrer" aria-label={course.previewAlt}>
+        <article id="courses" tabIndex={-1} aria-labelledby="course-title">
+          <div className="course">
             <Preview item={course} />
-          </a>
-          <div>
-            <div className="meta">
-              <span>{course.platform}</span>
-              <span><span className="star" aria-hidden="true">★</span> {course.rating}/5 ({course.ratingCount} ratings)</span>
-              <span>{course.students.toLocaleString("en-US")} students</span>
+            <div>
+              <div className="meta">
+                <span><span className="star" aria-hidden="true">★</span> <strong>{course.rating}/5</strong> ({course.ratingCount} ratings)</span>
+                <span><strong>{course.students.toLocaleString("en-US")}</strong> students</span>
+              </div>
+              <h3 id="course-title">{course.title}</h3>
+              <p>{course.description}</p>
+              <a className="text-link" href={course.href} target="_blank" rel="noreferrer"
+                id="course-action" aria-labelledby="course-action course-title">
+                View course on {course.platform} <Arrow />
+              </a>
             </div>
-            <h3>{course.title}</h3>
-            <p>{course.description}</p>
-            <a className="text-link" href={course.href} target="_blank" rel="noreferrer">View course <Arrow /></a>
           </div>
         </article>
         <div id="reviews" className="reviews">
@@ -284,16 +269,16 @@ function Position({ job }) {
 
 function Background() {
   return (
-    <section className="section" id="experience">
+    <section className="section" id="experience" tabIndex={-1} aria-labelledby="experience-title">
       <div className="wrap">
         <div className="split">
-          <h2>Experience</h2>
+          <h2 id="experience-title">Experience</h2>
           <ol>
             {experience.map(job => <Position job={job} key={job.org} />)}
           </ol>
         </div>
-        <section className="split" id="skills">
-          <h2>Skills</h2>
+        <section id="skills" tabIndex={-1} aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
           <div className="skill-groups">
             {skillGroups.map(({ category, items }) => (
               <div className="skill" key={category}>
@@ -334,13 +319,13 @@ function Background() {
 
 function Contact() {
   return (
-    <footer id="contact" className="section">
+    <footer id="contact" className="section" tabIndex={-1} aria-labelledby="contact-title">
       <div className="wrap">
         <div className="heading">
-          <h2>Let’s talk</h2>
+          <ContactTitle />
           <div className="actions">
             {connectLinks.map(({ label, href }) => (
-              <a className="pill" key={label} href={href} target="_blank" rel="noreferrer">
+              <a key={label} href={href} target="_blank" rel="noreferrer">
                 <SocialIcon name={label} />{label}<Arrow />
               </a>
             ))}

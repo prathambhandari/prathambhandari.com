@@ -8,14 +8,19 @@ initStudies()
 
 const header = document.querySelector('.masthead')
 const menu = header.querySelector('.menu')
-const links = [...header.querySelectorAll('nav a')]
+const links = [...header.querySelectorAll('a')]
 const sections = links.map(link => document.querySelector(link.hash))
+const mobileMenu = matchMedia('(max-width: 760px)')
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open))
 }
 
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'))
+mobileMenu.addEventListener('change', () => {
+  setMenu(false)
+  if (mobileMenu.matches && document.activeElement.closest('#primary')) menu.focus()
+})
 header.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     setMenu(false)
@@ -26,13 +31,15 @@ document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false)
 })
 document.addEventListener('focusin', event => {
-  if (!header.contains(event.target)) setMenu(false)
+  if (event.target !== menu && !event.target.closest('#primary')) setMenu(false)
 })
 
 let current = 0
 function updateNavigation() {
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-  const next = atEnd ? -1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= 120)
+  const cutoff = header.offsetHeight + 36
+  const next = atEnd ? links.length - 1 :
+    sections.findLastIndex(section => section.getBoundingClientRect().top <= cutoff)
   if (next === current) return
   links[current]?.removeAttribute('aria-current')
   links[next]?.setAttribute('aria-current', 'location')
@@ -97,9 +104,7 @@ function enableMotion(event) {
     motion = createMotion(viewer, reducedMotion)
     if (drag) motion.pull(drag)
     else if (!front.inert && viewer.matches(':hover')) motion.tilt(event)
-  }).catch(() => {
-    viewer.classList.add('used')
-  })
+  }).catch(() => { /* The badge controls still work without animation. */ })
 }
 
 function setPlaying(playing) {
@@ -118,7 +123,6 @@ function advance(direction) {
   if (previous.contains(document.activeElement)) play.focus({ preventScroll: true })
   previous.hidden = true
   next.hidden = false
-  viewer.classList.add('used')
   const number = n => String(n).padStart(2, '0')
   counter.textContent = number(index + 1) + ' / ' + number(slides.length)
   announcement.textContent = `${index + 1} of ${slides.length}. ${next.dataset.label}`
@@ -139,7 +143,6 @@ function turnBadge(showContact) {
   setPlaying(false)
   drag = undefined
   viewer.classList.remove('dragging')
-  viewer.classList.add('used')
   viewer.classList.toggle('flipped', showContact)
   front.inert = showContact
   back.inert = !showContact
@@ -199,7 +202,7 @@ viewer.addEventListener('pointermove', event => {
   drag.dy = event.clientY - drag.y
   if (!dragged && Math.hypot(drag.dx, drag.dy) < 6) return
   dragged = true
-  viewer.classList.add('dragging', 'used')
+  viewer.classList.add('dragging')
   motion?.pull(drag)
 })
 function release(event) {
@@ -219,7 +222,9 @@ screen.addEventListener('click', event => {
   if (dragged && event.detail) event.preventDefault()
 })
 screen.addEventListener('dragstart', event => event.preventDefault())
-screen.addEventListener('focusin', () => setPlaying(false))
+viewer.addEventListener('focusin', event => {
+  if (timer && event.target !== play) setPlaying(false)
+})
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) setPlaying(false)
 })

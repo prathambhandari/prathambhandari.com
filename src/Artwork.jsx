@@ -1,3 +1,5 @@
+import { siInstagram } from "simple-icons";
+
 export function Arrow({ direction = "out" }) {
   return (
     <svg className={`arrow arrow--${direction}`} width="20" height="20" viewBox="0 0 24 24"
@@ -8,12 +10,33 @@ export function Arrow({ direction = "out" }) {
   );
 }
 
+export function Preview({ item, sizes = "18vw" }) {
+  return <img src={item.preview} width={item.previewWidth} height={item.previewHeight}
+    srcSet={item.demo ? `${item.preview.replace(".webp", "-640.webp")} 640w, ${item.preview} ${item.previewWidth}w` : undefined}
+    sizes={item.demo ? `auto, ${sizes}` : undefined}
+    alt="" loading="lazy" decoding="async" />;
+}
+
+export function Enlarge({ label, index }) {
+  return (
+    <button type="button" className="enlarge" data-index={index}
+      aria-haspopup="dialog" aria-label={`Enlarge ${label}`} title={`Enlarge ${label}`} hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6" />
+      </svg>
+    </button>
+  );
+}
+
 export function SocialIcon({ name }) {
   return (
     <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      {name === "GitHub" ? (
+      {name === "Instagram" && <path d={siInstagram.path} />}
+      {name === "GitHub" && (
         <path d="M12 .7C5.63.7.5 5.88.5 12.29c0 5.1 3.29 9.44 7.86 10.97.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.35-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.2 1.76 1.2 1.03 1.79 2.7 1.28 3.36.98.1-.76.4-1.28.73-1.58-2.55-.3-5.24-1.29-5.24-5.73 0-1.27.44-2.3 1.18-3.12-.12-.3-.5-1.48.11-3.08 0 0 .97-.31 3.17 1.19a10.7 10.7 0 0 1 5.76 0c2.2-1.5 3.16-1.19 3.16-1.19.63 1.6.24 2.79.12 3.08a4.56 4.56 0 0 1 1.18 3.12c0 4.46-2.7 5.43-5.27 5.72.42.37.78 1.08.78 2.17v3.16c0 .3.2.67.79.56a11.59 11.59 0 0 0 7.84-10.97C23.5 5.88 18.36.7 12 .7Z" />
-      ) : (
+      )}
+      {name === "LinkedIn" && (
         <path fillRule="evenodd" d="M3.1 1.1h17.8a2 2 0 0 1 2 2v17.8a2 2 0 0 1-2 2H3.1a2 2 0 0 1-2-2V3.1a2 2 0 0 1 2-2ZM4.4 9.3h3.3v10.4H4.4zm1.65-5.2a1.92 1.92 0 1 0 0 3.84 1.92 1.92 0 0 0 0-3.84ZM10 9.3h3.12v1.43h.04a3.5 3.5 0 0 1 3.16-1.7c3.35 0 3.98 2.15 3.98 4.95v5.72H17v-5.08c0-1.22-.03-2.79-1.71-2.79-1.72 0-1.99 1.32-1.99 2.7v5.17H10Z" />
       )}
     </svg>
